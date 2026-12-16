@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pekarna Zrno – Kontakt</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1 class="logo">Pekarna Zrno</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Domov</a></li>
+                <li><a href="ponudba.html">Ponudba</a></li>
+                <li><a href="kontakt.html" class="aktivno">Kontakt</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Kontakt</h1>
+        <p>Imate vprašanje o naših izdelkih ali bi radi naročili torto ali pladenj peciva za praznovanje? Obiščite nas, pokličite ali nam pišite prek obrazca spodaj.</p>
+
+        <section class="kontakt-podatki">
+            <div class="kartica">
+                <h3>Naslov</h3>
+                <p>Pekarna Zrno<br>Glavni trg 12<br>2000 Maribor</p>
+            </div>
+            <div class="kartica">
+                <h3>Delovni čas</h3>
+                <table>
+                    <tr><th>Pon–pet</th><td>6.00–19.00</td></tr>
+                    <tr><th>Sobota</th><td>7.00–13.00</td></tr>
+                    <tr><th>Nedelja</th><td>zaprto</td></tr>
+                </table>
+            </div>
+            <div class="kartica">
+                <h3>Telefon in e-pošta</h3>
+                <p>Telefon: 02 123 45 67<br>E-pošta: info@pekarnazrno.si</p>
+                <p>Naročila za praznovanja sprejemamo najmanj 3 dni vnaprej.</p>
+            </div>
+        </section>
+
+        <section>
+            <h2>Pišite nam</h2>
+            <form id="obrazec">
+                <label for="ime">Ime in priimek</label>
+                <input type="text" id="ime" name="ime" required>
+
+                <label for="email">E-naslov</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="sporocilo">Sporočilo</label>
+                <textarea id="sporocilo" name="sporocilo" rows="6" placeholder="Npr. naročilo čokoladne torte za 12 oseb za soboto, 20. 3." required></textarea>
+
+                <button type="submit" class="gumb">Pošlji sporočilo</button>
+            </form>
+            <p id="potrditev" class="skrit">Hvala za sporočilo! Odgovorili vam bomo v enem delovnem dnevu.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Pekarna Zrno | Vse pravice pridržane</p>
+    </footer>
+
+    <script>
+        // Stran je statična (GitHub Pages), zato sporočilo ne gre nikamor –
+        // po oddaji obrazec skrijemo in prikažemo zahvalo.
+        const obrazec = document.getElementById("obrazec");
+        const potrditev = document.getElementById("potrditev");
+
+        obrazec.addEventListener("submit", function (dogodek) {
+            dogodek.preventDefault();
+            obrazec.classList.add("skrit");
+            potrditev.classList.remove("skrit");
+        });
+    </script>
+</body>
+</html>
