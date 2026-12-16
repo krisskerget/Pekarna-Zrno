@@ -300,3 +300,81 @@ h2 {
         grid-template-columns: 1fr;
     }
 }
+
+/* ===== Stran Kontakt (dodal Vid Ekart) ===== */
+.kontakt-mreza {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 25px;
+    margin-bottom: 25px;
+}
+
+.okvir {
+    border: 2px solid #3b2a1a;
+    padding: 20px 25px;
+}
+
+.obrazec {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.obrazec label {
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+.obrazec input[type="text"],
+.obrazec input[type="email"],
+.obrazec input[type="date"],
+.obrazec textarea {
+    padding: 10px;
+    border: 1px solid #3b2a1a;
+    font-family: inherit;
+    font-size: 1em;
+}
+
+.obrazec .kratko {
+    max-width: 200px;
+}
+
+.izbira {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.izbira label {
+    font-weight: normal;
+    margin-top: 0;
+}
+
+.obrazec .gumb {
+    align-self: flex-start;
+    margin-top: 12px;
+}
+
+.poslovalnica {
+    margin-bottom: 15px;
+}
+
+.poslovalnica h3 {
+    font-size: 1em;
+}
+
+.poslovalnica p {
+    font-size: 0.9em;
+}
+
+.zemljevid {
+    width: 100%;
+    height: 220px;
+    border: 1px solid #3b2a1a;
+}
+
+@media (max-width: 800px) {
+    .kontakt-mreza {
+        grid-template-columns: 1fr;
+    }
+}
