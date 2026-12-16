@@ -1,0 +1,227 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\IfFileExists{slovene.ldf}{\usepackage[slovene]{babel}}{}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+\AtBeginDocument{%
+  \renewcommand{\figurename}{Slika}%
+  \renewcommand{\tablename}{Tabela}%
+  \renewcommand{\contentsname}{Kazalo}%
+}
+
+\setlist{itemsep=2pt, topsep=4pt}
+
+% Posnetek zaslona: če slike še ni, se namesto nje izpiše okvir z opozorilom,
+% da se dokument vseeno prevede.
+\newcommand{\posnetek}[1]{%
+  \IfFileExists{#1}%
+    {\includegraphics[width=0.8\textwidth]{#1}}%
+    {\fbox{\parbox[c][5cm][c]{0.75\textwidth}{\centering
+      Manjka posnetek zaslona \texttt{\detokenize{#1}}}}}%
+}
+
+\title{\textbf{Pekarna Zrno}\\[4pt]
+\large Dokumentacija spletne strani}
+\author{
+  Val Špiljar \and
+  Vid Ekart \and
+  Kris Škerget
+}
+\date{Maribor, 16.\ december 2026}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+\begin{center}
+\small Univerza v Mariboru \\
+Predmet: um-KIDS \quad -- \quad Naloga 7: Izdelava in objava spletne strani
+\end{center}
+
+\vspace{1em}
+\tableofcontents
+\newpage
+
+%=====================================================================
+% Opis strani in podstrani ter povezave med njimi (avtor: Val Špiljar)
+%=====================================================================
+\input{opis_strani}
+
+%=====================================================================
+\section{Tehnični del}
+%=====================================================================
+
+\subsection{Struktura projekta}
+
+Vse datoteke projekta so v GitHub repozitoriju
+\url{https://github.com/krisskerget/Pekarna-Zrno}. Spletne strani so v
+korenu repozitorija, zato jih GitHub Pages objavi neposredno.
+Tabela~\ref{tab:struktura} povzema mape in datoteke ter njihov namen.
+
+\begin{table}[H]
+  \centering
+  \small
+  \begin{tabularx}{\textwidth}{@{}p{6.3cm}X@{}}
+    \toprule
+    \textbf{Datoteka ali mapa} & \textbf{Namen} \\
+    \midrule
+    \texttt{index.html}        & Začetna stran (Domov). \\
+    \texttt{ponudba.html}      & Stran s ponudbo izdelkov in filtri po kategorijah. \\
+    \texttt{o-nas.html}        & Stran z zgodovino, vizijo in ekipo pekarne. \\
+    \texttt{kontakt.html}      & Kontaktni obrazec in seznam poslovalnic z zemljevidom. \\
+    \texttt{style.css}         & Skupno oblikovanje vseh strani (barve, pisave, glava,
+                                 navigacija, vsebina in noga). \\
+    \texttt{.github/workflows/deploy.yml} & GitHub Action, ki stran ob vsaki
+                                 spremembi HTML datotek na veji \texttt{main}
+                                 samodejno objavi na GitHub Pages. \\
+    \texttt{.gitignore}        & Seznam datotek, ki ne sodijo v repozitorij
+                                 (sistemske datoteke macOS, nastavitve urejevalnikov,
+                                 pomožne datoteke LaTeXa). \\
+    \texttt{README.md}         & Kratek opis repozitorija s povezavo do objavljene strani. \\
+    \texttt{FUNKCIONALNOSTI.md} & Seznam funkcionalnosti iz prejšnje naloge. \\
+    \texttt{wireframe/}        & Žični modeli vseh strani, po katerih so strani izdelane. \\
+    \texttt{slike/} \newline \texttt{pregled\_obstojecih\_resitev.tex} \newline
+    \texttt{Pekarna\_Zrno.pdf}  & Pregled obstoječih rešitev iz prejšnje naloge. \\
+    \texttt{dokumentacija/}    & Ta dokumentacija (izvorne datoteke LaTeX in posnetki zaslona). \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Struktura repozitorija.}
+  \label{tab:struktura}
+\end{table}
+
+\subsection{Opis strani in povezave med njimi}
+
+Posamezne strani in povezave med njimi so podrobno opisane v razdelku
+\emph{Opis posameznih strani in povezav med njimi} zgoraj
+(tabela~\ref{tab:povezave}). Vse strani imajo enako zgradbo: ovoj
+(\texttt{div.ovoj}), glavo z logotipom (\texttt{header.glava}), navigacijski
+meni (\texttt{nav.navigacija}), osrednjo vsebino (\texttt{main}) in nogo
+(\texttt{footer.noga}). Vse uporabljajo isto datoteko \texttt{style.css}, zato
+je videz enoten, sprememba barve ali pisave pa se pokaže na vseh straneh
+hkrati.
+
+\subsection{Uporabljene tehnologije in orodja}
+
+\begin{itemize}
+  \item \textbf{HTML5} -- zgradba in vsebina strani.
+  \item \textbf{CSS3} -- oblikovanje; za postavitev sta uporabljena
+        \emph{flexbox} in \emph{grid}, z medijskimi poizvedbami
+        (\texttt{@media}) pa se stran prilagodi manjšim zaslonom.
+  \item \textbf{JavaScript} -- filtriranje izdelkov na strani Ponudba ter
+        prikaz zahvale po oddaji obrazca na strani Kontakt.
+  \item \textbf{OpenStreetMap} -- vgrajen zemljevid poslovalnic na strani Kontakt.
+  \item \textbf{Git} (ukazna vrstica) -- upravljanje različic. Vsak član je
+        delal na svoji veji (\texttt{kris-skerget}, \texttt{Val-Špiljar},
+        \texttt{vid-ekart}), spremembe pa smo združili v vejo \texttt{main}.
+  \item \textbf{GitHub} -- skupni oddaljeni repozitorij.
+  \item \textbf{GitHub Actions} in \textbf{GitHub Pages} -- samodejna gradnja
+        in objava strani.
+  \item \textbf{LaTeX} -- priprava dokumentacije.
+  \item \textbf{Urejevalnik kode} (npr.\ Visual Studio Code) in spletni brskalnik
+        za preizkušanje strani.
+\end{itemize}
+
+\subsection{Samodejna objava na GitHub Pages}
+
+V mapi \texttt{.github/workflows} je datoteka \texttt{deploy.yml}. Ko kdo na
+vejo \texttt{main} potisne spremembo katerekoli datoteke \texttt{.html}, GitHub
+Actions zažene postopek, ki prenese repozitorij, pripravi datoteke strani in jih
+objavi na GitHub Pages. Objavljena stran je dostopna na naslovu
+\url{https://krisskerget.github.io/Pekarna-Zrno/}. Potek in uspešnost vsake
+objave sta vidna v zavihku \emph{Actions} repozitorija.
+
+\subsection{Prenos projekta in odpiranje strani na svojem računalniku}
+
+Za ogled strani na svojem računalniku potrebujemo le Git in spletni brskalnik.
+
+\begin{enumerate}
+  \item Odpremo terminal (Terminal na macOS ali Git Bash na Windows).
+  \item Repozitorij prenesemo z ukazom:
+\begin{verbatim}
+git clone https://github.com/krisskerget/Pekarna-Zrno.git
+\end{verbatim}
+  \item Premaknemo se v mapo projekta:
+\begin{verbatim}
+cd Pekarna-Zrno
+\end{verbatim}
+  \item Datoteko \texttt{index.html} odpremo v brskalniku: dvakrat jo kliknemo v
+        raziskovalcu datotek ali v terminalu vpišemo \texttt{open index.html}
+        (macOS) oziroma \texttt{start index.html} (Windows).
+\end{enumerate}
+
+Strani ni treba prevajati in ne potrebuje strežnika. Za zemljevid na strani
+Kontakt je potrebna internetna povezava.
+
+%=====================================================================
+\section{Navodila za uporabo}
+%=====================================================================
+
+Na vrhu vsake strani sta glava z imenom pekarne in navigacijski meni s
+povezavami \emph{Domov}, \emph{Ponudba}, \emph{O nas} in \emph{Kontakt}. S
+klikom na povezavo obiskovalec odpre želeno stran, trenutna stran pa je v
+meniju obrobljena. V nogi vsake strani so naslov, telefon in e-naslov pekarne,
+povezavi do Facebooka in Instagrama ter polje za prijavo na e-novice.
+
+\subsection{Domov}
+
+Na začetni strani obiskovalec v pasici prebere slogan pekarne. Z gumbom
+\emph{Več o nas} odpre stran O nas, z gumbom \emph{Oglej si ponudbo} pa stran
+Ponudba. Pod pasico si ogleda tri izpostavljene izdelke s cenami in delovni čas
+pekarne. Če ga zanimajo vse poslovalnice, klikne gumb \emph{Vse poslovalnice},
+ki ga odpelje na stran Kontakt (slika~\ref{fig:domov}).
+
+\begin{figure}[H]
+  \centering
+  \posnetek{slike/domov.png}
+  \caption{Začetna stran s pasico, izpostavljenimi izdelki in delovnim časom.}
+  \label{fig:domov}
+\end{figure}
+
+\subsection{Ponudba}
+
+Na strani Ponudba obiskovalec pregleda vse izdelke z opisom in ceno. S
+klikom na gumb \emph{Kruh}, \emph{Pecivo} ali \emph{Sladice} prikaže le
+izdelke izbrane kategorije, z gumbom \emph{Vse} pa spet vse izdelke. Izbrani
+filter je poudarjen. Če želi naročiti torto ali pecivo za praznovanje, klikne
+gumb \emph{Naroči za praznovanje} na dnu strani, ki ga odpelje na stran
+Kontakt (slika~\ref{fig:ponudba}).
+
+\subsection{Kontakt}
+
+Na strani Kontakt obiskovalec pekarni pošlje sporočilo prek obrazca
+\emph{Pišite nam}:
+
+\begin{enumerate}
+  \item izbere vrsto sporočila: \emph{Vprašanje} ali
+        \emph{Naročilo za praznovanje},
+  \item vpiše ime in priimek ter e-naslov,
+  \item pri naročilu vpiše še datum dogodka, ki je takrat obvezen,
+  \item napiše sporočilo in klikne \emph{Pošlji}.
+\end{enumerate}
+
+Če kakšno obvezno polje manjka ali e-naslov ni pravilen, ga brskalnik na to
+opozori. Po uspešni oddaji se namesto obrazca prikaže zahvala. Na desni strani
+obiskovalec najde naslove in delovni čas vseh treh poslovalnic ter zemljevid,
+ki ga lahko premika in povečuje (slika~\ref{fig:kontakt}).
+
+\begin{figure}[H]
+  \centering
+  \posnetek{slike/kontakt.png}
+  \caption{Stran Kontakt z obrazcem in seznamom poslovalnic z zemljevidom.}
+  \label{fig:kontakt}
+\end{figure}
+
+\end{document}
