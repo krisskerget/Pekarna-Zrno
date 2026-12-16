@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pekarna Zrno – Ponudba</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1 class="logo">Pekarna Zrno</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Domov</a></li>
+                <li><a href="ponudba.html" class="aktivno">Ponudba</a></li>
+                <li><a href="kontakt.html">Kontakt</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Ponudba</h1>
+        <p>Vse izdelke pečemo vsak dan sveže. Ponudba se lahko med poslovalnicami nekoliko razlikuje, zato pred obiskom pokličite, če iščete točno določen izdelek.</p>
+
+        <div class="filtri">
+            <button class="filter izbran" data-kategorija="vse">Vse</button>
+            <button class="filter" data-kategorija="kruh">Kruh</button>
+            <button class="filter" data-kategorija="pecivo">Pecivo</button>
+            <button class="filter" data-kategorija="sladice">Sladice</button>
+        </div>
+
+        <section class="izdelki">
+            <article class="kartica izdelek" data-kategorija="kruh">
+                <div class="izdelek-slika">🍞</div>
+                <div class="izdelek-podatki">
+                    <span class="kategorija">Kruh</span>
+                    <h3>Domači pšenični kruh</h3>
+                    <p>Klasičen hlebec s hrustljavo skorjo in mehko sredico, pečen na kamnu. 750 g.</p>
+                    <p class="cena">2,90 €</p>
+                </div>
+            </article>
+
+            <article class="kartica izdelek" data-kategorija="kruh">
+                <div class="izdelek-slika">🥖</div>
+                <div class="izdelek-podatki">
+                    <span class="kategorija">Kruh</span>
+                    <h3>Ržen kruh z drožmi</h3>
+                    <p>Kruh iz polnozrnate ržene moke, ki vzhaja na naravnem kvasu 24 ur. 600 g.</p>
+                    <p class="cena">3,60 €</p>
+                </div>
+            </article>
+
+            <article class="kartica izdelek" data-kategorija="kruh">
+                <div class="izdelek-slika">🌾</div>
+                <div class="izdelek-podatki">
+                    <span class="kategorija">Kruh</span>
+                    <h3>Kruh s semeni</h3>
+                    <p>Polnozrnat kruh s sončničnimi, bučnimi in lanenimi semeni. 500 g.</p>
+                    <p class="cena">3,40 €</p>
+                </div>
+            </article>
+
+            <article class="kartica izdelek" data-kategorija="pecivo">
+                <div class="izdelek-slika">🥐</div>
+                <div class="izdelek-podatki">
+                    <span class="kategorija">Pecivo</span>
+                    <h3>Maslen rogljič</h3>
+                    <p>Listnato testo z 82-odstotnim maslom, zlato zapečeno vsako jutro.</p>
+                    <p class="cena">1,30 €</p>
+                </div>
+            </article>
+
+            <article class="kartica izdelek" data-kategorija="pecivo">
+                <div class="izdelek-slika">🥨</div>
+                <div class="izdelek-podatki">
+                    <span class="kategorija">Pecivo</span>
+                    <h3>Slana presta</h3>
+                    <p>Mehka presta z grobo morsko soljo, odlična za malico.</p>
+                    <p class="cena">1,10 €</p>
+                </div>
+            </article>
+
+            <article class="kartica izdelek" data-kategorija="pecivo">
+                <div class="izdelek-slika">🧀</div>
+                <div class="izdelek-podatki">
+                    <span class="kategorija">Pecivo</span>
+                    <h3>Burek s sirom</h3>
+                    <p>Tanko vlečeno testo, polnjeno s skuto in sirom. Na voljo do 11. ure.</p>
+                    <p class="cena">2,80 €</p>
+                </div>
+            </article>
+
+            <article class="kartica izdelek" data-kategorija="sladice">
+                <div class="izdelek-slika">🍰</div>
+                <div class="izdelek-podatki">
+                    <span class="kategorija">Sladice</span>
+                    <h3>Prekmurska gibanica</h3>
+                    <p>Plasti maka, skute, orehov in jabolk po družinskem receptu. Kos.</p>
+                    <p class="cena">3,50 €</p>
+                </div>
+            </article>
+
+            <article class="kartica izdelek" data-kategorija="sladice">
+                <div class="izdelek-slika">🍩</div>
+                <div class="izdelek-podatki">
+                    <span class="kategorija">Sladice</span>
+                    <h3>Krof z marelično marmelado</h3>
+                    <p>Puhast krof, polnjen z domačo marelično marmelado.</p>
+                    <p class="cena">1,40 €</p>
+                </div>
+            </article>
+
+            <article class="kartica izdelek" data-kategorija="sladice">
+                <div class="izdelek-slika">🥧</div>
+                <div class="izdelek-podatki">
+                    <span class="kategorija">Sladice</span>
+                    <h3>Orehova potica</h3>
+                    <p>Kvašeno testo z bogatim orehovim nadevom. Cela potica, približno 1 kg.</p>
+                    <p class="cena">16,90 €</p>
+                </div>
+            </article>
+        </section>
+
+        <section class="poziv">
+            <div>
+                <h2>Torta ali pecivo za praznovanje?</h2>
+                <p>Za rojstne dneve, poroke in druge dogodke pripravimo torte in pladnje peciva po naročilu.</p>
+            </div>
+            <a href="kontakt.html" class="gumb">Naroči za praznovanje</a>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Pekarna Zrno | Vse pravice pridržane</p>
+    </footer>
+
+    <script>
+        // Filtriranje izdelkov po kategoriji
+        const filtri = document.querySelectorAll(".filter");
+        const izdelki = document.querySelectorAll(".izdelek");
+
+        filtri.forEach(function (filter) {
+            filter.addEventListener("click", function () {
+                const kategorija = filter.dataset.kategorija;
+
+                filtri.forEach(function (f) { f.classList.remove("izbran"); });
+                filter.classList.add("izbran");
+
+                izdelki.forEach(function (izdelek) {
+                    const prikazi = kategorija === "vse" || izdelek.dataset.kategorija === kategorija;
+                    izdelek.classList.toggle("skrit", !prikazi);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
