@@ -1,0 +1,83 @@
+% =====================================================================
+% Opis spletne strani in njenih podstrani
+% Avtor razdelka: Val Špiljar
+% V glavno datoteko ga vključite z: \input{opis_strani}
+% Potrebni paketi v glavni datoteki: graphicx, float
+% =====================================================================
+
+\section{Opis spletne strani}
+
+Spletna stran Pekarne Zrno predstavlja družinsko pekarno iz Maribora.
+Namenjena je strankam, ki želijo pred obiskom preveriti ponudbo in cene,
+izvedeti delovni čas in naslove poslovalnic ali pekarni poslati vprašanje
+oziroma naročilo za praznovanje.
+
+Stran sestavljajo štiri podstrani: \emph{Domov}, \emph{Ponudba},
+\emph{O nas} in \emph{Kontakt}. Vse imajo enako glavo z logotipom in imenom
+pekarne, enak navigacijski meni ter enako nogo z naslovom, telefonom,
+e-naslovom, povezavama do Facebooka in Instagrama ter obrazcem za prijavo na
+e-novice. Tako se obiskovalec na vsaki strani hitro znajde. Oblikovanje je v
+skupni datoteki \texttt{style.css}, ki uporablja tople barve kruha in moke
+(rjavo, kremno in svetlo zlato).
+
+\section{Opis posameznih strani in povezav med njimi}
+
+\subsection{Domov (\texttt{index.html})}
+Začetna stran se odpre s pasico in sloganom \emph{Sveže pečeno vsak dan}. V
+pasici sta gumba \emph{Več o nas}, ki vodi na stran O nas, in
+\emph{Oglej si ponudbo}, ki vodi na stran Ponudba. Pod pasico so trije
+izpostavljeni izdelki s ceno, sledi okvir z delovnim časom. Gumb
+\emph{Vse poslovalnice} v tem okvirju obiskovalca preusmeri na stran
+Kontakt, kjer so naslovi vseh poslovalnic.
+
+\subsection{Ponudba (\texttt{ponudba.html})}
+Stran prikazuje izdelke pekarne v mreži kartic. Vsaka kartica ima sliko,
+ime izdelka, kratek opis s težo in ceno. Nad mrežo so gumbi \emph{Vse},
+\emph{Kruh}, \emph{Pecivo} in \emph{Sladice}, s katerimi obiskovalec
+prikaže le izdelke izbrane kategorije. Filtriranje je izvedeno s kratko
+skripto v JavaScriptu, ki skrije kartice drugih kategorij. Na dnu strani je
+poziv \emph{Torta ali pecivo za praznovanje?} z gumbom
+\emph{Naroči za praznovanje}, ki vodi na stran Kontakt
+(slika~\ref{fig:ponudba}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\textwidth]{slike/ponudba.png}
+  \caption{Stran Ponudba s filtri po kategorijah, karticami izdelkov in
+  pozivom za naročilo za praznovanje.}
+  \label{fig:ponudba}
+\end{figure}
+
+\subsection{O nas (\texttt{o-nas.html})}
+Stran predstavi zgodovino pekarne, njeno vizijo in ekipo, na dnu pa je
+galerija fotografij. Obiskovalec pride sem iz navigacije ali z gumbom
+\emph{Več o nas} na domači strani.
+
+\subsection{Kontakt (\texttt{kontakt.html})}
+Na levi strani je obrazec \emph{Pišite nam}, kjer obiskovalec izbere, ali
+pošilja vprašanje ali naročilo za praznovanje, ter vpiše ime, e-naslov,
+datum dogodka in sporočilo. Na desni so naslovi in delovni čas vseh treh
+poslovalnic ter zemljevid. Na to stran vodita gumb \emph{Vse poslovalnice}
+z domače strani in gumb \emph{Naroči za praznovanje} s strani Ponudba.
+
+\subsection{Povezave med stranmi}
+Vse štiri strani so med seboj povezane z navigacijskim menijem pod glavo.
+Trenutna stran je v meniju obrobljena, da obiskovalec vedno ve, kje je.
+Poleg menija so strani povezane še z gumbi v vsebini, ki jih povzema
+tabela~\ref{tab:povezave}.
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{lll}
+    \hline
+    \textbf{Stran} & \textbf{Gumb} & \textbf{Vodi na} \\
+    \hline
+    Domov   & Več o nas             & O nas \\
+    Domov   & Oglej si ponudbo      & Ponudba \\
+    Domov   & Vse poslovalnice      & Kontakt \\
+    Ponudba & Naroči za praznovanje & Kontakt \\
+    \hline
+  \end{tabular}
+  \caption{Povezave med stranmi poleg navigacijskega menija.}
+  \label{tab:povezave}
+\end{table}
