@@ -136,7 +136,7 @@
 
                 izdelki.forEach(function (izdelek) {
                     const prikazi = kategorija === "vse" || izdelek.dataset.kategorija === kategorija;
-                    izdelek.classList.toggle("skrit", !prikazi);
+                    izdelek.style.display = prikazi ? "" : "none";
                 });
             });
         });
